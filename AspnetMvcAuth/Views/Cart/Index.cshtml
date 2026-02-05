@@ -1,0 +1,35 @@
+﻿@model List<AspnetMvcAuth.Models.CartItem>
+
+<h2>Səbət</h2>
+
+@if (!Model.Any())
+{
+    <p>Səbət boşdur.</p>
+}
+else
+{
+    <table class="table table-bordered">
+        <tr>
+            <th>Product</th>
+            <th>Price</th>
+            <th>Say</th>
+            <th>Cəmi</th>
+            <th>Əməliyyat</th>
+        </tr>
+
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.Product.Name</td>
+                <td>@item.Product.Price AZN</td>
+                <td>@item.Quantity</td>
+                <td>@(item.Product.Price * item.Quantity) AZN</td>
+                <td>
+                    <a class="btn btn-success btn-sm" asp-action="Increase" asp-route-id="@item.Product.Id">+</a>
+                    <a class="btn btn-warning btn-sm" asp-action="Decrease" asp-route-id="@item.Product.Id">-</a>
+                    <a class="btn btn-danger btn-sm" asp-action="Remove" asp-route-id="@item.Product.Id">Sil</a>
+                </td>
+            </tr>
+        }
+    </table>
+}
